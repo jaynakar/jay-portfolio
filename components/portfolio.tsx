@@ -91,6 +91,12 @@ const projects = [
 const achievements = [
   {
     year: "2025",
+    title: "Ericsson Edge Academia — Top 500 Selection",
+    detail:
+      "Selected among top 500 pre-final year students across India, Southeast Asia, and Oceania for Ericsson’s Edge Academia program focused on 5G, Cloud, and AI technologies.",
+  },
+  {
+    year: "2025",
     title: "Advanced AI/ML Engineering",
     detail:
       "Designed hybrid machine learning systems combining deep anomaly detection with supervised classification.",
@@ -795,15 +801,15 @@ function Contact() {
           I&apos;m open to ambitious products, intelligent systems, and collaborations
           that push good ideas into the real world.
         </p>
-        <a href="mailto:hello@jaynakar.dev" className="primary-button mt-9">
+        <a href="mailto:jaynakar2784@gmail.com" className="primary-button mt-9">
           Start a conversation
           <Mail className="size-4" />
         </a>
         <div className="mt-10 flex justify-center gap-3">
           {[
-            [GitBranch, "GitHub", "https://github.com/"],
-            [ContactRound, "LinkedIn", "https://www.linkedin.com/"],
-            [Mail, "Email", "mailto:hello@jaynakar.dev"],
+            [GitBranch, "GitHub", "https://github.com/jaynakar"],
+            [ContactRound, "LinkedIn", "https://www.linkedin.com/in/jay-nakar-42338826a/"],
+            [Mail, "Email", "mailto:jaynakar2784@gmail.com"],
           ].map(([Icon, label, href]) => {
             const SocialIcon = Icon as typeof GitBranch;
             return (
