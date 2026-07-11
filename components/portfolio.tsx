@@ -17,7 +17,9 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { Fragment, useEffect, useRef, useState } from "react";
 
 const navItems = ["About", "Skills", "Projects", "Achievements", "Contact"];
 
@@ -45,7 +47,7 @@ const skills = [
 const projects = [
   {
     number: "01",
-    label: "Machine Learning · FinTech",
+    label: "Machine Learning • FinTech",
     title: "Hybrid Fraud Detection Framework",
     description:
       "An adaptive fraud detection pipeline combining unsupervised autoencoder anomaly scores with XGBoost classification for robust, high-precision transaction monitoring.",
@@ -59,29 +61,47 @@ const projects = [
     ],
     tech: ["Python", "Autoencoder", "XGBoost", "SHAP", "Pandas"],
     visual: "fraud",
+    href: "/projects/hybrid-fraud-detection",
   },
+
   {
     number: "02",
-    label: "Full-Stack · Community",
+    label: "Full-Stack • Marketplace",
+    title: "Casa di Arté",
+    description:
+      "A premium artisan commerce platform with storefront creation, marketplace discovery, cart and checkout flows, seller dashboards, and admin management.",
+    metrics: [
+      ["Multi-role", "Commerce System"],
+      ["End-to-end", "Product Flow"],
+    ],
+    tech: ["React", "Node.js", "MongoDB", "Express"],
+    visual: "casa",
+    href: "/projects/casa-di-arte",
+  },
+
+  {
+    number: "03",
+    label: "Full-Stack • Learning Platform",
     title: "MERN Skill Sharing Platform",
     description:
-      "A collaborative marketplace where people exchange knowledge through intelligent discovery, real-time messaging, profiles, and peer-led learning sessions.",
+      "A collaborative platform where people exchange knowledge through intelligent discovery, real-time messaging, rich user profiles, and peer-led learning experiences.",
     metrics: [
       ["Real-time", "Collaboration"],
-      ["End-to-end", "Product build"],
+      ["End-to-end", "Platform Build"],
     ],
     tech: ["MongoDB", "Express", "React", "Node.js"],
     visual: "network",
   },
+
   {
-    number: "03",
-    label: "Natural Language Processing",
+    number: "04",
+    label: "AI • Natural Language Processing",
     title: "IBM Watson Sentiment Analysis",
     description:
-      "A production-minded NLP experience that transforms unstructured feedback into clear sentiment signals and actionable customer intelligence.",
+      "A production-minded NLP experience that transforms unstructured customer feedback into clear sentiment insights and actionable intelligence.",
     metrics: [
-      ["3-way", "Sentiment class"],
-      ["Live", "Text analysis"],
+      ["3-way", "Sentiment Class"],
+      ["Live", "Text Analysis"],
     ],
     tech: ["IBM Watson", "NLP", "Python", "REST API"],
     visual: "sentiment",
@@ -300,9 +320,9 @@ function Hero() {
             transition={{ duration: 0.8, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
             className="max-w-3xl text-[clamp(3.5rem,9vw,7.8rem)] font-medium leading-[0.84] tracking-[-0.075em] text-white"
           >
-            I engineer
+            Building
             <br />
-            <span className="text-gradient">intelligence.</span>
+            <span className="text-gradient">what’s next.</span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 18 }}
@@ -346,24 +366,25 @@ function About() {
       <div className="grid gap-10 lg:grid-cols-[1.1fr_.9fr] lg:gap-20">
         <motion.div {...fadeUp} className="space-y-6 text-lg leading-8 text-white/50">
           <p>
-            I&apos;m a developer who thinks in systems — from the smallest interface
-            detail to the intelligence powering it underneath.
+            I build intelligent systems designed to feel fast, seamless, and quietly powerful.
           </p>
+
           <p>
-            My work sits where <span className="text-white/90">software engineering</span>,
-            data, and applied AI meet. I enjoy translating noisy, ambiguous problems into
-            products that feel clear, fast, and genuinely useful.
+            My work lives at the intersection of <span className="text-white/90">software engineering</span>,
+            data, and applied AI — shaping complex ideas into products that feel intuitive,
+            scalable, and deeply considered.
           </p>
+
           <p>
-            I care about the whole experience: resilient architecture, explainable models,
-            thoughtful interactions, and the quiet details that make technology feel human.
-          </p>
+            From architecture to interface detail, I care about technology that not only performs
+            exceptionally, but leaves a lasting experience.
+          </p> 
         </motion.div>
         <motion.div {...fadeUp} transition={{ ...fadeUp.transition, delay: 0.12 }}>
           <div className="glass-card grid grid-cols-2 overflow-hidden rounded-3xl">
             {[
               ["03+", "Flagship projects"],
-              ["02", "Core disciplines"],
+              ["02", "Core expertise"],
               ["∞", "Curiosity"],
               ["100%", "Craft ownership"],
             ].map(([value, label], index) => (
@@ -614,6 +635,31 @@ function ProjectVisual({ type, metrics }: { type: string; metrics: string[][] })
     return <FraudDashboard metrics={metrics} />;
   }
 
+  if (type === "casa") {
+    return (
+      <div className="project-visual relative min-h-[280px] overflow-hidden p-4 sm:p-5">
+        <div className="pointer-events-none absolute -right-20 -top-20 size-56 rounded-full bg-emerald-300/[0.08] blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-20 left-8 size-48 rounded-full bg-indigo-300/[0.07] blur-3xl" />
+        <div className="relative h-full min-h-[248px] overflow-hidden rounded-[1.1rem] border border-white/[0.08] bg-black/35 shadow-2xl shadow-black/30">
+          <Image
+            src="/projects/casa-di-arte/hero.png"
+            alt="Casa di Arté artisan marketplace interface"
+            width={1920}
+            height={1080}
+            className="h-full w-full object-cover"
+            sizes="(min-width: 1024px) 38rem, 100vw"
+          />
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent p-5">
+            <div className="flex items-center justify-between gap-4">
+              <span className="text-[10px] text-white/45">Marketplace experience</span>
+              <span className="font-mono text-[9px] text-emerald-200/80">CASE STUDY</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (type === "network") {
     return (
       <div className="project-visual relative grid min-h-[280px] place-items-center overflow-hidden">
@@ -682,72 +728,88 @@ function Projects() {
         description="A selection of systems built to solve real problems with data, intelligence, and considered product thinking."
       />
       <div className="space-y-5">
-        {projects.map((project) => (
-          <motion.article
-            key={project.title}
-            {...fadeUp}
-            className="glass-card project-card group grid overflow-hidden rounded-[2rem] lg:grid-cols-[1.05fr_.95fr]"
-          >
-            <div className="flex flex-col p-6 sm:p-9 lg:p-11">
-              <div className="mb-12 flex items-center justify-between">
-                <span className="font-mono text-[10px] tracking-[.18em] text-emerald-200/65">
-                  {project.number}
-                </span>
-                <span className="font-mono text-[9px] uppercase tracking-[.14em] text-white/25">
-                  {project.label}
-                </span>
-              </div>
-              <h3 className="max-w-xl text-3xl font-medium leading-tight tracking-[-0.04em] text-white sm:text-4xl">
-                {project.title}
-              </h3>
-              <p className="mt-5 max-w-xl text-sm leading-7 text-white/42">
-                {project.description}
-              </p>
-              {project.visual === "fraud" ? (
-                <div className="mt-8 flex flex-wrap gap-2">
-                  <span className="inline-flex items-center gap-2 rounded-xl border border-emerald-300/10 bg-emerald-300/[0.035] px-3 py-2 font-mono text-[9px] uppercase tracking-[0.12em] text-white/30">
-                    <BrainCircuit className="size-3.5 text-emerald-200/60" />
-                    Autoencoder + XGBoost
+        {projects.map((project) => {
+          const card = (
+            <motion.article
+              {...fadeUp}
+              className="glass-card project-card group grid overflow-hidden rounded-[2rem] lg:grid-cols-[1.05fr_.95fr]"
+            >
+              <div className="flex flex-col p-6 sm:p-9 lg:p-11">
+                <div className="mb-12 flex items-center justify-between">
+                  <span className="font-mono text-[10px] tracking-[.18em] text-emerald-200/65">
+                    {project.number}
                   </span>
-                  <span className="inline-flex items-center gap-2 rounded-xl border border-indigo-300/15 bg-indigo-300/[0.045] px-3 py-2 font-mono text-[9px] uppercase tracking-[0.12em] text-indigo-100/55">
-                    <Sparkles className="size-3.5 text-indigo-200/70" />
-                    Explainable AI
+                  <span className="font-mono text-[9px] uppercase tracking-[.14em] text-white/25">
+                    {project.label}
                   </span>
                 </div>
-              ) : (
-                <div className="mt-8 flex gap-8">
-                  {project.metrics.map(([value, label]) => (
-                    <div key={label}>
-                      <div className="text-sm font-medium text-white/85">{value}</div>
-                      <div className="mt-1 text-[10px] text-white/25">{label}</div>
-                    </div>
+                <h3 className="max-w-xl text-3xl font-medium leading-tight tracking-[-0.04em] text-white sm:text-4xl">
+                  {project.title}
+                </h3>
+                <p className="mt-5 max-w-xl text-sm leading-7 text-white/42">
+                  {project.description}
+                </p>
+                {project.visual === "fraud" ? (
+                  <div className="mt-8 flex flex-wrap gap-2">
+                    <span className="inline-flex items-center gap-2 rounded-xl border border-emerald-300/10 bg-emerald-300/[0.035] px-3 py-2 font-mono text-[9px] uppercase tracking-[0.12em] text-white/30">
+                      <BrainCircuit className="size-3.5 text-emerald-200/60" />
+                      Autoencoder + XGBoost
+                    </span>
+                    <span className="inline-flex items-center gap-2 rounded-xl border border-indigo-300/15 bg-indigo-300/[0.045] px-3 py-2 font-mono text-[9px] uppercase tracking-[0.12em] text-indigo-100/55">
+                      <Sparkles className="size-3.5 text-indigo-200/70" />
+                      Explainable AI
+                    </span>
+                  </div>
+                ) : (
+                  <div className="mt-8 flex gap-8">
+                    {project.metrics.map(([value, label]) => (
+                      <div key={label}>
+                        <div className="text-sm font-medium text-white/85">{value}</div>
+                        <div className="mt-1 text-[10px] text-white/25">{label}</div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                <div className="mt-10 flex flex-wrap items-center gap-2">
+                  {project.tech.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-lg border border-white/[.07] px-2.5 py-1.5 font-mono text-[9px] text-white/30"
+                    >
+                      {tech}
+                    </span>
                   ))}
+                  <span className="ml-auto grid size-10 place-items-center rounded-full border border-white/10 text-white/45 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:border-emerald-300/30 group-hover:text-emerald-200">
+                    <ArrowUpRight className="size-4" />
+                  </span>
+                </div>
+              </div>
+              <div className="m-3 min-h-[280px] overflow-hidden rounded-[1.4rem] border border-white/[.06] bg-black/25 lg:min-h-0">
+                <ProjectVisual type={project.visual} metrics={project.metrics} />
+              </div>
+              {project.visual === "fraud" && (
+                <div className="mx-3 mb-3 lg:col-span-2">
+                  <FraudWorkflow />
                 </div>
               )}
-              <div className="mt-10 flex flex-wrap items-center gap-2">
-                {project.tech.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-lg border border-white/[.07] px-2.5 py-1.5 font-mono text-[9px] text-white/30"
-                  >
-                    {tech}
-                  </span>
-                ))}
-                <span className="ml-auto grid size-10 place-items-center rounded-full border border-white/10 text-white/45 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:border-emerald-300/30 group-hover:text-emerald-200">
-                  <ArrowUpRight className="size-4" />
-                </span>
-              </div>
-            </div>
-            <div className="m-3 min-h-[280px] overflow-hidden rounded-[1.4rem] border border-white/[.06] bg-black/25 lg:min-h-0">
-              <ProjectVisual type={project.visual} metrics={project.metrics} />
-            </div>
-            {project.visual === "fraud" && (
-              <div className="mx-3 mb-3 lg:col-span-2">
-                <FraudWorkflow />
-              </div>
-            )}
-          </motion.article>
-        ))}
+            </motion.article>
+          );
+
+          if ("href" in project && project.href) {
+            return (
+              <Link
+                key={project.title}
+                href={project.href}
+                aria-label={`Open ${project.title} case study`}
+                className="block rounded-[2rem] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/50"
+              >
+                {card}
+              </Link>
+            );
+          }
+
+          return <Fragment key={project.title}>{card}</Fragment>;
+        })}
       </div>
     </section>
   );
